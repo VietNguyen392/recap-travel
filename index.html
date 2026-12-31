@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dấu Chân: video bản đồ chuyến đi trong năm</title>
+<meta name="claude:search" content="Web tiếng Việt tạo video bản đồ du lịch dọc 9:16. Người dùng điền nơi ở và những nơi đã đi trong năm, xem trước quả địa cầu và đường bay, đường xe chạy, rồi tải video MP4 để đăng TikTok, Reels. Nền xanh biển, chữ lớn viền đen, khung xem trước hình điện thoại. Travel map video maker, year in travel recap.">
+<meta name="description" content="Điền những nơi bạn đã đi trong năm, tải về video bản đồ dọc để đăng TikTok. Miễn phí, không cần đăng nhập.">
+<meta property="og:title" content="Năm nay mình đi đâu?">
+<meta property="og:description" content="Điền nơi bạn đã đi, nhận video bản đồ dọc để đăng TikTok.">
+<meta name="theme-color" content="#1552a8">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="trongApp" hidden><p>Trình duyệt trong ứng dụng này có thể chặn lưu video. Bấm ⋯ rồi chọn “Mở bằng trình duyệt”.</p><button type="button" class="chu sang" id="chepWeb">Chép link</button></div>
+<div class="trang">
+<main>
+  <header>
+    <h1><span id="nam">2026</span> <span>mình đi đâu?</span></h1>
+    <p id="tacGia" hidden></p>
+    <p>Điền những nơi bạn đã đi. Bạn nhận lại một video bản đồ dọc để đăng TikTok.</p>
+  </header>
+  <div id="khach" hidden><p></p><button type="button" class="nut phu" id="xemKhach">Xem clip</button><button type="button" class="chu sang" id="boKhach">Bỏ qua</button></div>
+  <div id="che" role="group" aria-label="Chọn kiểu clip">
+    <button type="button" data-che="xa"><b>Đi xa</b><small>Tỉnh khác, nước khác</small></button>
+    <button type="button" data-che="gan"><b>Nội thành</b><small>Quán, trường, phố</small></button>
+  </div>
+  <section><h2>Bạn ở đâu?</h2><div id="nha"></div></section>
+  <section id="phanDi" hidden>
+    <h2 id="hoiDi">Năm nay bạn đi đâu?</h2>
+    <ul id="ds"></ul><div id="them"></div>
+    <button type="button" class="chu sang" id="moDan" aria-expanded="false" aria-controls="dan">Dán cả danh sách một lần</button>
+    <div id="dan" hidden>
+      <label for="danO">Mỗi dòng một chuyến. Đi nhiều lần thì ghi số lần, đi liền nhiều nơi thì nối bằng dấu &gt;</label>
+      <textarea id="danO" rows="5" placeholder="Hà Nội 5 lần&#10;Đà Lạt x2&#10;Bangkok &gt; Pattaya"></textarea>
+      <button type="button" class="nut phu" id="danThem">Thêm vào danh sách</button>
+      <p id="danLoi" role="status"></p>
+    </div>
+  </section>
+  <section>
+    <h2>Chỉnh clip của bạn</h2>
+    <div class="cot2">
+      <div>
+        <label>Chữ mở đầu, dòng 1<input id="chu1" maxlength="24"></label>
+        <label>Dòng 2<input id="chu2" maxlength="28"></label>
+        <label>Danh hiệu cuối clip<input id="danh" maxlength="36"></label>
+      </div>
+      <div><p class="nhan">Mở đầu bằng ảnh hoặc video của bạn (tối đa 3, không bắt buộc)</p><div id="media"></div><p id="mediaLoi" role="status"></p></div>
+    </div>
+    <div role="group" aria-label="Nhịp clip"><p class="nhan">Nhịp clip</p><div class="chips" id="nhip"></div></div>
+    <div role="group" aria-label="Màu đường đi"><p class="nhan">Màu đường đi</p><div class="chips" id="mau"></div></div>
+    <div class="gats">
+      <label class="gat"><input type="checkbox" id="hienKm">Hiện số km</label>
+      <label class="gat"><input type="checkbox" id="hienNuoc">Hiện tên nước</label>
+      <label class="gat"><input type="checkbox" id="hienDanh">Hiện danh hiệu</label>
+    </div>
+  </section>
+  <div id="kenh"></div>
+  <p class="cuoi">Danh sách, ảnh và video nằm trên máy bạn; link rủ bạn bè có chứa danh sách chuyến đi. Tên nơi bạn bấm tìm trên bản đồ được gửi tới Photon, toạ độ các chặng đi xe được gửi tới OSRM để lấy đường đi. Số km là ước tính, bấm vào số để sửa.<br>Ảnh Trái Đất: NASA Blue Marble, Natural Earth. Địa danh: GeoNames (CC BY 4.0). Đường đi và nền nội thành: © OpenStreetMap contributors.</p>
+</main>
+<aside id="xemTruoc">
+  <button type="button" class="chu sang" id="dong">‹ Sửa danh sách</button>
+  <div id="khung">
+    <canvas id="man" width="540" height="960" role="img" aria-label="Xem trước video bản đồ"></canvas>
+    <p id="choTai">Đang tải bản đồ…</p><span id="laMau" hidden>Bản mẫu</span>
+    <video id="kq" playsinline loop muted controls hidden></video>
+    <div id="dangVe" class="phu-man" hidden><b id="pt">0%</b><div class="tt"><i id="thanh"></i></div><p>Đang vẽ video. Giữ màn hình này mở nhé.</p><button type="button" class="chu sang" id="huy">Dừng lại</button></div>
+    <div id="hong" class="phu-man" hidden><b>Chưa tạo được video</b><p id="lyDo"></p><button type="button" class="nut" id="thuLai">Thử lại</button><button type="button" class="chu sang" id="veSua">Quay lại</button></div>
+  </div>
+  <div id="dieuKhien"><div class="dk"><button type="button" id="chay" aria-label="Tạm dừng"></button><input type="range" id="keo" min="0" max="1" step="0.01" value="0" aria-label="Tua video"></div>
+    <div class="tk"><div><b id="tong"></b><span id="tong2"></span></div><button type="button" class="nut" id="tao" disabled>Tạo video</button></div></div>
+  <div id="xong" hidden>
+    <div class="hang"><button type="button" class="nut" id="luu">Lưu video</button><button type="button" class="chu sang" id="lamLai">Sửa tiếp</button></div>
+    <p>Video <span id="nang"></span>, chưa có nhạc. Vào TikTok ghép nhạc đang hot rồi đăng.</p>
+    <label>Caption gợi ý<textarea id="cap" rows="5"></textarea></label>
+    <div class="ba"><button type="button" id="chepCap">Chép caption</button><button type="button" id="luuAnh">Lưu ảnh</button><button type="button" id="ru">Rủ bạn bè</button></div>
+  </div>
+</aside>
+</div>
+<div id="thanhDuoi"><button type="button" class="nut" id="xem">Xem mẫu</button></div>
+<div id="bao" role="status" hidden></div>
+<noscript>Web cần JavaScript để vẽ bản đồ.</noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
